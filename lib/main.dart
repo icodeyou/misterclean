@@ -55,15 +55,6 @@ class AppObserver extends ProviderObserver {
     print('[${provider.name ?? provider.runtimeType}] value: $newValue');
   }
 
-  @override
-  void providerDidFail(
-    ProviderBase provider,
-    Object error,
-    StackTrace stackTrace,
-    ProviderContainer container,
-  ) {
-    print('[${provider.name ?? provider.runtimeType}] error: $error');
-  }
 }
 
 class NavigationService {
