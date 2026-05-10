@@ -21,6 +21,7 @@ class _CatListPageState extends ConsumerState<CatListPage> {
   final ScrollController _scrollController = ScrollController();
 
   bool _showSearch = true;
+  Timer? _refreshTimer;
 
   Future<String> _fetchCatImage(String id) async {
     final response = await http.get(
@@ -32,13 +33,14 @@ class _CatListPageState extends ConsumerState<CatListPage> {
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
-    Timer.periodic(const Duration(seconds: 120), (timer) {
+    _refreshTimer = Timer.periodic(const Duration(seconds: 120), (timer) {
       ref.read(catNotifierProvider.notifier).fetchCats();
     });
   }
 
   @override
   void dispose() {
+    _refreshTimer?.cancel();
     _scrollController.dispose();
     _editingController.dispose();
     super.dispose();
